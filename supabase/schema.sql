@@ -100,7 +100,7 @@ drop policy if exists "team_read" on public.team;
 create policy "team_read" on public.team for select to authenticated using (public.is_member());
 
 -- >>> ADMINISTRATEUR : remplacez par VOTRE adresse e-mail et votre nom <<<
-insert into public.team (email, name, role, active) values ('votre_email@exemple.com', 'Admin', 'admin', true)
+insert into public.team (email, name, role, active) values ('michel1michel2teka@gmail.com', 'boss', 'admin', true)
 on conflict (email) do update set role = 'admin', active = true;
 
 -- 5. Sécurité : seuls les membres de l'équipe lisent et écrivent
