@@ -6,6 +6,10 @@ window.CRM_CONFIG = {
   //    La clé "anon" est publique par conception : la sécurité vient de la table "team".
   SUPABASE_URL: "https://cthghtcwkxmhzlgscguf.supabase.co/rest/v1/",
   SUPABASE_ANON_KEY: "sb_publishable_2-HV7oPOwT1040VpzDvuiw_klfDhoIs",
+  SUPABASE_URL="https://cthghtcwkxmhzlgscguf.supabase.co/rest/v1/",
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_2-HV7oPOwT1040VpzDvuiw_klfDhoIs
+SUPABASE_SECRET_KEY=sb_secret_-_2lY1Nn5x2KK7TAXbJChw_PcTfSMl1
+SUPABASE_JWKS_URL=https://cthghtcwkxmhzlgscguf.supabase.co/auth/v1/.well-known/jwks.json
 
   // 2. Marque par défaut (le client peut ensuite la changer dans Réglages > Personnalisation)
   BRAND: {
