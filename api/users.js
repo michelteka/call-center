@@ -76,8 +76,15 @@ async function handler(req, res) {
   // 1. Qui appelle ? (jeton de session de l'utilisateur connecté)
   const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   if (!token) return fail(res, 401, "Non connecté");
-  const who = await sb("/auth/v1/user", { headers: { Authorization: `Bearer ${token}` } });
-  if (!who.ok || !who.body || !who.body.email) return fail(res, 401, "Session expirée : reconnectez-vous");
+  // Vérification du jeton : d'abord avec la clé publique du site (comme le navigateur), sinon avec la clé secrète
+  const pub = String(req.headers["x-client-key"] || "").replace(/\s+/g, "");
+  let who = null;
+  if (/^(sb_publishable_|eyJ)/.test(pub)) who = await sb("/auth/v1/user", { headers: { apikey: pub, Authorization: `Bearer ${token}` } });
+  if (!who || !who.ok) who = await sb("/auth/v1/user", { headers: { Authorization: `Bearer ${token}` } });
+  if (!who.ok || !who.body || !who.body.email) {
+    const m = (who.body && (who.body.msg || who.body.message || who.body.error_description || who.body.error)) || "";
+    return fail(res, 401, `Connexion non reconnue par Supabase (${who.status}${m ? " : " + m : ""}). Déconnectez-vous puis reconnectez-vous ; si cela persiste, vérifiez que config.js et Vercel utilisent le même projet Supabase.`);
+  }
   const caller = await getMember(who.body.email);
   if (!caller || !caller.active || !["admin", "manager"].includes(caller.role))
     return fail(res, 403, "Seuls l'administrateur et les superviseurs peuvent gérer les comptes.");
