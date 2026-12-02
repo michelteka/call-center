@@ -4,7 +4,7 @@
 window.CRM_CONFIG = {
   // 1. Projet Supabase du client (Supabase > Project Settings > API)
   //    La clé "anon" est publique par conception : la sécurité vient de la table "team".
-  SUPABASE_URL: "https://cthghtcwkxmhzlgscguf.supabase.co/rest/v1/",
+  SUPABASE_URL: "https://cthghtcwkxmhzlgscguf.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_2-HV7oPOwT1040VpzDvuiw_klfDhoIs",
 
   // 2. Marque par défaut (le client peut ensuite la changer dans Réglages > Personnalisation)
